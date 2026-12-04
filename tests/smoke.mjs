@@ -5,7 +5,7 @@ const js=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8');
 const required=['THE GREAT','KODAI','THE USUAL SUSPECTS','TRAVEL DOCUMENTS','JUST IN CASE','Download Public Trip Guide'];
 for(const s of required)if(!html.includes(s))throw new Error(`Missing content: ${s}`);
 for(const forbidden of ['Guna Caves'])if(data.includes(forbidden))throw new Error(`Forbidden destination: ${forbidden}`);
-for(const sunday of ["CSI St. Peter's Church",'9:30-11:00','Meet at the church gate'])if(!data.includes(sunday))throw new Error(`Missing Sunday church plan: ${sunday}`);
+for(const sunday of ['Sacred Heart Church, Munjikkal','Roman Catholic','Reunite after Mass'])if(!data.includes(sunday))throw new Error(`Missing Sunday Catholic plan: ${sunday}`);
 for(const update of ['Christmas Mass','15:00 Chennai departure','sunrise walk'])if(!data.includes(update))throw new Error(`Missing itinerary update: ${update}`);
 for(const person of ['Ratheesh','Muma','Yogesh','Soujani Rajan','Summer','Mythi'])if(!data.includes(person))throw new Error(`Missing crew: ${person}`);
 for(const detail of ['Tata Safari','Beast','TN01BQ3146'])if(!data.includes(detail)&&!html.includes(detail))throw new Error(`Missing vehicle detail: ${detail}`);
