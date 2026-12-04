@@ -1,5 +1,9 @@
 # The Great Kodai Getaway
 
+## Release quality gates
+
+`npm run audit:images`, `npm run audit:links`, `npm run lint`, `npm run typecheck`, `npm run security`, static privacy checks, Playwright responsive smoke tests, and Lighthouse CI run in GitHub Actions. The image audit fails when a destination lacks a local asset or meaningful alt text. Personal PDFs are processed in browser memory only and are never sent to a server; the service worker caches the public guide and approved local assets for offline use.
+
 An offline-first, mobile-first travel companion for a six-person Chennai to Kodaikanal road trip, 25-28 December 2026.
 
 ## Features
