@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const data=fs.readFileSync(new URL('../data.js',import.meta.url),'utf8');
+const js=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8');
+const required=['THE GREAT','KODAI','THE USUAL SUSPECTS','TRAVEL DOCUMENTS','JUST IN CASE','Download Public Trip Guide'];
+for(const s of required)if(!html.includes(s))throw new Error(`Missing content: ${s}`);
+for(const forbidden of ['Guna Caves','Temple','Church'])if(data.includes(forbidden))throw new Error(`Forbidden destination: ${forbidden}`);
+for(const person of ['Ratheesh','Muma','Yogi','Soujani Rajan','Summer','Mythi'])if(!data.includes(person))throw new Error(`Missing crew: ${person}`);
+if(!js.includes('localStorage'))throw new Error('Persistence missing');
+if(!html.includes('maps.apple.com')&&!js.includes('maps.apple.com'))throw new Error('Apple Maps missing');
+console.log('Smoke checks passed');

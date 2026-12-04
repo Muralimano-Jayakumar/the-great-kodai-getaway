@@ -1,0 +1,38 @@
+# The Great Kodai Getaway
+
+An offline-first, mobile-first travel companion for a six-person Chennai to Kodaikanal road trip, 25-28 December 2026.
+
+## Features
+
+- Original CSS/SVG-style isometric animated hero with light and dark scenes
+- Resort-centred four-day itinerary with three Sunday plans
+- Crew configuration in `data.js`
+- Interactive Leaflet/OpenStreetMap map and Google/Apple navigation links
+- Local-first budget, checklist, driver status and trip bingo
+- Downloadable offline PDF plus client-side private PDF merging
+- PWA manifest and service worker
+- No backend, API keys, private documents or personal tracking
+
+## Update content
+
+Edit `data.js`; it is the single source for crew, itinerary, places, accommodation and research sources. Re-run `scripts/generate_pdf.py` after itinerary changes.
+
+## Add crew photographs
+
+Place consented, EXIF-stripped WebP files in `assets/crew/` using these names: `ratheesh.webp`, `muma.webp`, `yogi.webp`, `soujani-rajan.webp`, `summer.webp`, `mythi.webp`. Then replace the placeholder emoji in `renderCrew()` with an `<img>` sourced from `assets/crew/${c.id}.webp`, retaining useful alt text and a CSS fallback.
+
+## Add Ratsun music
+
+After confirming ownership, add official Spotify, Apple Music and YouTube URLs to the data object and render those links in the music section. Use official embeds or authorised audio only; never commit downloaded commercial tracks.
+
+## Local preview
+
+```sh
+python3 -m http.server 4173
+```
+
+Open `http://localhost:4173`.
+
+## Privacy
+
+The repository is public. Do not commit e-passes, booking confirmations, identity documents, vehicle registrations, private numbers, personal photos without consent, payment details or live location data. `noindex` discourages indexing but is not access control.

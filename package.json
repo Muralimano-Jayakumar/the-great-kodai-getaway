@@ -1,0 +1,20 @@
+{
+  "name": "the-great-kodai-getaway",
+  "version": "1.0.0",
+  "description": "An offline-first, mobile-first travel companion for a six-person Chennai to Kodaikanal road trip, 25-28 December 2026.",
+  "main": "app.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node tests/smoke.mjs && node tests/visual.mjs",
+    "pdf": ".venv/bin/python scripts/generate_pdf.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}
