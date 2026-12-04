@@ -2,6 +2,10 @@ window.KODAI_DATA = {
   version: "1.3.0", updated: "4 December 2026", departure: "2026-12-25T15:00:00+05:30",
   vehicle: {make:"Tata Safari",nickname:"Beast",registration:"TN01BQ3146"},
   sharedPhotoDriveUrl: "https://drive.google.com/drive/u/2/folders/1LCeqWm4TdbcWlypZvnY8XQx_Ne0ruPvm",
+  travelDocuments: {
+    epass: {name:"Kodai e-pass Dec 2026", fileName:"kodai_epass_dec26.pdf", url:"https://drive.google.com/file/d/13atrJgdthP83djSZP23Y9HDoSmO2hqls/view?usp=drive_link"},
+    booking: {name:"KODAI SMA GRAND STAY booking confirmation", fileName:"kodai Stay.pdf", url:"https://drive.google.com/file/d/1FeHgbr9qh7g1oY9wACRgohdgW63c5X2f/view?usp=drive_link"}
+  },
   resort: {name:"KODAI SMA GRAND STAY", address:"Paarapatty, Vilpatti, Kodaikanal, Tamil Nadu 624101", lat:10.277583, lng:77.48445, dates:"26-28 December 2026", facts:["Three-bedroom villa for six adults","Free private parking and Wi-Fi listed by the property","Garden, terrace and kitchenette listed","Confirm arrival time directly; booking terms may vary"]},
   crew: [
     {id:"ratheesh",name:"Ratheesh",role:"Driver 01",title:"The Musical Chauffeur",partner:"Soujani Rajan",photo:"assets/crew/ratheesh.webp",desc:"Primary driver and resident indie artist. Getting us to Kodai safely while making sure the soundtrack never disappoints.",badges:["Driver 01","Indie Artist","Playlist Authority","Steering Wheel DJ"]},
