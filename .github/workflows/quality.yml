@@ -1,0 +1,48 @@
+name: Quality and image coverage
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  image-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: node scripts/audit_images.mjs
+      - name: Upload image audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-audit
+          path: artifacts/
+  synthetic-production:
+    needs: image-audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: node scripts/synthetic_production.mjs
+  browser-quality:
+    needs: image-audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: echo "CHROME_PATH=$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -1)" >> "$GITHUB_ENV"
+      - run: python3 -m http.server 4173 >/tmp/kodai-server.log 2>&1 &
+      - run: node tests/visual.mjs
+      - name: Upload visual screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-screenshots
+          path: screenshots/

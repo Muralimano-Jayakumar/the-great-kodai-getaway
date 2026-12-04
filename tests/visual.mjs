@@ -1,7 +1,9 @@
 import {chromium} from 'playwright-core';
 import fs from 'node:fs';
-const executablePath='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const browser=await chromium.launch({headless:true,executablePath});
+const candidate=process.env.CHROME_PATH||('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
+const launchOptions={headless:true,args:['--no-sandbox','--disable-dev-shm-usage']};
+if(fs.existsSync(candidate))launchOptions.executablePath=candidate;
+const browser=await chromium.launch(launchOptions);
 const results=[];
 async function shot(name,viewport,theme){
   const context=await browser.newContext({viewport,colorScheme:theme,reducedMotion:'reduce'});
@@ -10,14 +12,24 @@ async function shot(name,viewport,theme){
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(t=>localStorage.setItem('kodai-theme',t),theme);
   await page.goto('http://127.0.0.1:4173',{waitUntil:'networkidle'});
+  await page.evaluate(async()=>{for(const img of [...document.images]){if(!img.complete)await new Promise(r=>{img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true})})}});
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+  await page.waitForTimeout(150);
   await page.screenshot({path:`screenshots/${name}.png`,fullPage:false});
-  const dims=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:innerWidth,title:document.title,crew:document.querySelectorAll('.crew-card').length,places:document.querySelectorAll('.place-card').length,map:!!document.querySelector('.leaflet-container'),theme:document.documentElement.dataset.theme,pdfLib:!!window.PDFLib,weather:document.querySelectorAll('#weatherGrid article').length}));
+  const dims=await page.evaluate(()=>{const cards=[...document.querySelectorAll('.place-card,.crew-card,.stay-art,.day,.plan-panel,.food-card')];const images=[...document.querySelectorAll('img')].filter(i=>!i.closest('.leaflet-control,.leaflet-tile-pane'));return {scrollWidth:document.documentElement.scrollWidth,innerWidth,title:document.title,crew:document.querySelectorAll('.crew-card').length,places:document.querySelectorAll('.place-card').length,map:!!document.querySelector('.leaflet-container'),theme:document.documentElement.dataset.theme,pdfLib:!!window.PDFLib,weather:document.querySelectorAll('#weatherGrid article').length,missingCards:cards.filter(c=>!c.querySelector('img,svg')||c.querySelector('.fallback,.placeholder,[data-image-pending]')).map(c=>c.innerText.slice(0,80)),brokenImages:images.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src),badAlt:images.filter(i=>!i.alt||i.alt.trim().length<8).map(i=>i.src),placePhotoLinks:document.querySelectorAll('.place-card a').length}});
   if(dims.scrollWidth>dims.innerWidth+1)errors.push(`horizontal overflow ${dims.scrollWidth}/${dims.innerWidth}`);
   if(dims.crew!==6)errors.push(`crew count ${dims.crew}`);
   if(dims.places<10)errors.push(`place count ${dims.places}`);
   if(dims.theme!==theme)errors.push(`theme ${dims.theme}`);
   if(!dims.pdfLib)errors.push('local PDF library failed to load');
   if(!dims.weather)errors.push('weather cards missing');
+  if(dims.missingCards.length)errors.push(`cards without images: ${dims.missingCards.join(' | ')}`);
+  if(dims.brokenImages.length)errors.push(`broken images: ${dims.brokenImages.join(' | ')}`);
+  if(dims.badAlt.length)errors.push(`missing useful alt text: ${dims.badAlt.join(' | ')}`);
+  if(dims.placePhotoLinks<dims.places*3)errors.push('destination navigation/photo links incomplete');
+  for(const selector of ['[data-filter]','[data-plan]']){for(const el of await page.locator(selector).all()){await el.click();}}
+  const after=await page.evaluate(()=>({fallbacks:document.querySelectorAll('.fallback,[data-image-pending]').length,overflow:document.documentElement.scrollWidth>innerWidth+1}));
+  if(after.fallbacks||after.overflow)errors.push(`interaction validation failed ${JSON.stringify(after)}`);
   results.push({name,viewport,errors,dims});await context.close();
 }
 await shot('desktop-light',{width:1440,height:1000},'light');

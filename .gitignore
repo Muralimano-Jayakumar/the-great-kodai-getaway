@@ -2,3 +2,4 @@
 node_modules/
 screenshots/pdf-*.png
 .DS_Store
+artifacts/

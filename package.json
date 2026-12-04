@@ -7,7 +7,8 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "node tests/smoke.mjs && node tests/visual.mjs",
+    "test": "node tests/smoke.mjs && node scripts/audit_images.mjs && node tests/visual.mjs",
+    "audit:images": "node scripts/audit_images.mjs",
     "pdf": ".venv/bin/python scripts/generate_pdf.py"
   },
   "keywords": [],
