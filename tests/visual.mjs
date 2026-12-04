@@ -11,11 +11,13 @@ async function shot(name,viewport,theme){
   await page.addInitScript(t=>localStorage.setItem('kodai-theme',t),theme);
   await page.goto('http://127.0.0.1:4173',{waitUntil:'networkidle'});
   await page.screenshot({path:`screenshots/${name}.png`,fullPage:false});
-  const dims=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:innerWidth,title:document.title,crew:document.querySelectorAll('.crew-card').length,places:document.querySelectorAll('.place-card').length,map:!!document.querySelector('.leaflet-container'),theme:document.documentElement.dataset.theme}));
+  const dims=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:innerWidth,title:document.title,crew:document.querySelectorAll('.crew-card').length,places:document.querySelectorAll('.place-card').length,map:!!document.querySelector('.leaflet-container'),theme:document.documentElement.dataset.theme,pdfLib:!!window.PDFLib,weather:document.querySelectorAll('#weatherGrid article').length}));
   if(dims.scrollWidth>dims.innerWidth+1)errors.push(`horizontal overflow ${dims.scrollWidth}/${dims.innerWidth}`);
   if(dims.crew!==6)errors.push(`crew count ${dims.crew}`);
   if(dims.places<10)errors.push(`place count ${dims.places}`);
   if(dims.theme!==theme)errors.push(`theme ${dims.theme}`);
+  if(!dims.pdfLib)errors.push('local PDF library failed to load');
+  if(!dims.weather)errors.push('weather cards missing');
   results.push({name,viewport,errors,dims});await context.close();
 }
 await shot('desktop-light',{width:1440,height:1000},'light');
