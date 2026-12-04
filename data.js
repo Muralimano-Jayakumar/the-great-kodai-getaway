@@ -48,5 +48,22 @@ window.KODAI_DATA = {
     {label:"Sacred Heart Church, Munjikkal - Archdiocese of Madurai",url:"https://archdioceseofmadurai.com/parishes/sacred-heart-church-munjikkal/"},
     {label:"Tamil Nadu Archaeology Department",url:"https://www.tnarch.gov.in/"},
     {label:"India Meteorological Department",url:"https://mausam.imd.gov.in/"}
-  ]
+  ],
+  imageMeta:{
+    "assets/places/stay-illustration.png":{alt:"Illustrated hill villa representing KODAI SMA GRAND STAY in Vilpatti",assetType:"illustration",sourceType:"ai-generated",license:"AI-generated for this project"},
+    "assets/places/silver-cascade.webp":{alt:"Photograph of Silver Cascade Falls beside the Kodaikanal mountain road",assetType:"photograph",sourceType:"local-licensed",license:"Project asset; verify license before public reuse"},
+    "assets/places/kodaikanal-lake.webp":{alt:"Photograph of Kodaikanal Lake ringed by green hills",assetType:"photograph",sourceType:"local-licensed",license:"Project asset; verify license before public reuse"},
+    "assets/places/vattakanal-falls.png":{alt:"AI-generated illustration of forest-framed Vattakanal Falls in Kodaikanal",assetType:"illustration",sourceType:"ai-generated",license:"AI-generated for this project"},
+    "assets/places/green-valley-view.png":{alt:"AI-generated illustration of the fenced Green Valley View overlook above misty valleys",assetType:"illustration",sourceType:"ai-generated",license:"AI-generated for this project"},
+    "assets/places/pillar-rocks.webp":{alt:"Photograph of Pillar Rocks rising above the Kodaikanal landscape",assetType:"photograph",sourceType:"local-licensed",license:"Project asset; verify license before public reuse"},
+    "assets/places/pine-forest.webp":{alt:"Photograph of tall pine trees in the Kodaikanal pine forest",assetType:"photograph",sourceType:"local-licensed",license:"Project asset; verify license before public reuse"},
+    "assets/places/coakers-walk.webp":{alt:"Photograph of the misty ridge path at Coaker's Walk",assetType:"photograph",sourceType:"local-licensed",license:"Project asset; verify license before public reuse"},
+    "assets/places/church-illustration.png":{alt:"Respectful AI-generated illustration of Sacred Heart Church, Munjikkal",assetType:"illustration",sourceType:"ai-generated",license:"AI-generated for this project"},
+    "assets/places/bryant-park-illustration.png":{alt:"AI-generated illustration of Bryant Park's botanical gardens beside Kodaikanal Lake",assetType:"illustration",sourceType:"ai-generated",license:"AI-generated for this project"},
+    "assets/places/keezhadi-museum.png":{alt:"AI-generated illustration of Keezhadi Museum with terracotta archaeological artefacts",assetType:"illustration",sourceType:"ai-generated",license:"AI-generated for this project"},
+    "assets/places/murugan-idli-shop.png":{alt:"AI-generated illustration of an idli breakfast spread at a Madurai restaurant",assetType:"illustration",sourceType:"ai-generated",license:"AI-generated for this project"},
+    "assets/places/altafs-cafe.png":{alt:"AI-generated illustration of a cosy Vattakanal mountain cafe",assetType:"illustration",sourceType:"ai-generated",license:"AI-generated for this project"},
+    "assets/places/pastry-corner.png":{alt:"AI-generated illustration of pastries and homemade chocolates in a Kodaikanal shop",assetType:"illustration",sourceType:"ai-generated",license:"AI-generated for this project"},
+    "assets/places/amma-mess.png":{alt:"AI-generated illustration of a Madurai non-vegetarian mess lunch",assetType:"illustration",sourceType:"ai-generated",license:"AI-generated for this project"}
+  }
 };

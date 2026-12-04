@@ -1,4 +1,4 @@
-const CACHE='kodai-v4';
+const CACHE='kodai-v5';
 const CORE=['./','index.html','styles.css','data.js','app.js','manifest.webmanifest','assets/icon.svg','assets/vendor/pdf-lib.min.js','documents/kodai-trip-guide.pdf','assets/places/stay-illustration.png','assets/places/silver-cascade.webp','assets/places/kodaikanal-lake.webp','assets/places/vattakanal-falls.png','assets/places/green-valley-view.png','assets/places/pillar-rocks.webp','assets/places/pine-forest.webp','assets/places/coakers-walk.webp','assets/places/church-illustration.png','assets/places/bryant-park-illustration.png','assets/places/keezhadi-museum.png','assets/places/murugan-idli-shop.png','assets/places/altafs-cafe.png','assets/places/pastry-corner.png','assets/places/amma-mess.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

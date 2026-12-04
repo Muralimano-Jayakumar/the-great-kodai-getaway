@@ -23,7 +23,7 @@ Edit `data.js`; it is the single source for crew, itinerary, places, accommodati
 
 ## Add crew photographs
 
-Place consented, EXIF-stripped WebP files in `assets/crew/` using these names: `ratheesh.webp`, `muma.webp`, `yogi.webp`, `soujani-rajan.webp`, `summer.webp`, `mythi.webp`. Then replace the placeholder emoji in `renderCrew()` with an `<img>` sourced from `assets/crew/${c.id}.webp`, retaining useful alt text and a CSS fallback.
+Place consented, EXIF-stripped WebP files in `assets/crew/` using these names: `ratheesh.webp`, `muma.webp`, `yogi.webp`, `soujani-rajan.webp`, `summer.webp`, `mythi.webp`. Crew records already render these paths through `<img>` elements; update the central `crew` data only when a filename changes, and retain useful alt text and consent records.
 
 ## Add Ratsun music
 
