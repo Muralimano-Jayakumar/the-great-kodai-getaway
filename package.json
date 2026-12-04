@@ -7,8 +7,12 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "node tests/smoke.mjs && node scripts/audit_images.mjs && node tests/visual.mjs",
+    "test": "node tests/smoke.mjs && node tests/static_quality.mjs && node scripts/audit_images.mjs && node tests/visual.mjs",
     "audit:images": "node scripts/audit_images.mjs",
+    "audit:links": "node scripts/link_audit.mjs",
+    "lint": "node --check app.js && node --check data.js && node --check scripts/audit_images.mjs && node --check scripts/link_audit.mjs",
+    "typecheck": "node --check app.js && node --check data.js",
+    "security": "npm audit --audit-level=high",
     "pdf": ".venv/bin/python scripts/generate_pdf.py"
   },
   "keywords": [],

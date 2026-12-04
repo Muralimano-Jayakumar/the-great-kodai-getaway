@@ -14,6 +14,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 20}
       - run: node scripts/audit_images.mjs
+      - run: node scripts/link_audit.mjs
+      - run: node tests/static_quality.mjs
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm audit --audit-level=high
       - name: Upload image audit reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -46,3 +51,17 @@ jobs:
         with:
           name: visual-screenshots
           path: screenshots/
+  lighthouse:
+    needs: image-audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npx --yes @lhci/cli@0.14.x autorun
+      - name: Upload Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: artifacts/lighthouse/

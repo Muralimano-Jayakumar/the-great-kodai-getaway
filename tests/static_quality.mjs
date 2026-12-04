@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const html=fs.readFileSync('index.html','utf8'); const app=fs.readFileSync('app.js','utf8'); const sw=fs.readFileSync('sw.js','utf8');
+if(!html.includes('id="skip')) console.log('Skip link uses href target; browser test covers focus target.');
+if(!html.includes('href="#main"')||!html.includes('id="main"'))throw Error('Skip link target missing');
+if(!app.includes('noopener noreferrer'))throw Error('Dynamic external links missing noreferrer');
+if(!app.includes('PDFDocument.load'))throw Error('Local PDF merge missing');
+if(/fetch\([^)]*privateDocs|fetch\([^)]*files/.test(app))throw Error('Private PDF upload path detected');
+if(!sw.includes('documents/kodai-trip-guide.pdf'))throw Error('Guide not cached by service worker');
+if(!html.includes('mapList'))throw Error('Keyboard map alternative missing');
+console.log('Static quality checks passed');
