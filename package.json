@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "node tests/smoke.mjs && node tests/static_quality.mjs && node scripts/audit_images.mjs && node tests/visual.mjs",
+    "ci:static": "node tests/smoke.mjs && node tests/static_quality.mjs && node scripts/audit_images.mjs && node scripts/link_audit.mjs && npm run lint && npm run typecheck",
     "audit:images": "node scripts/audit_images.mjs",
     "audit:links": "node scripts/link_audit.mjs",
     "lint": "node --check app.js && node --check data.js && node --check scripts/audit_images.mjs && node --check scripts/link_audit.mjs",
@@ -19,6 +20,10 @@
   "author": "",
   "license": "MIT",
   "type": "commonjs",
+  "dependencies": {
+    "ai": "^6.0.0",
+    "zod": "^4.0.0"
+  },
   "devDependencies": {
     "playwright-core": "^1.65.2"
   }

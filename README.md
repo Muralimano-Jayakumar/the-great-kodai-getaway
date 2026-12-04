@@ -40,3 +40,8 @@ Open `http://localhost:4173`.
 ## Privacy
 
 The repository is public. Do not commit e-passes, booking confirmations, identity documents, vehicle registrations, private numbers, personal photos without consent, payment details or live location data. `noindex` discourages indexing but is not access control.
+# Kodai Kutti chatbot
+
+The site now includes an embedded English/Vietnamese Kodai Kutti assistant. It works without a backend using a small local fallback grounded in the trip data. To enable the AI backend, deploy this repository to Vercel, configure the AI Gateway credentials there, set `ALLOWED_ORIGIN` to `https://muralimano-jayakumar.github.io`, and put the deployed function URL (for example `https://your-project.vercel.app/api/chat`) in `kodai-chat-config.js`. Never put provider keys in this repository or in GitHub Pages assets.
+
+The backend is intentionally conservative about current weather, law, restrictions, and safety questions. It must be connected to an official-source retrieval layer before presenting live claims as verified.
