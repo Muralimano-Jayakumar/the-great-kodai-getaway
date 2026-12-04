@@ -33,10 +33,13 @@ def card(title,body):
 story=[]
 cover=Table([[Paragraph('THE GREAT<br/>KODAI GETAWAY',styles['Hero'])],[Paragraph('25-28 DECEMBER 2026',styles['CoverSmall'])],[Spacer(1,18*mm)],[Paragraph('Six People. Three Drivers. One Indie Artist.<br/>Zero Boring Moments.',ParagraphStyle('tag',parent=styles['CoverSmall'],fontSize=15,leading=20))],[Spacer(1,50*mm)],[Paragraph('CHENNAI · MADURAI · KODAIKANAL · KEEZHADI · CHENNAI',styles['CoverSmall'])]],colWidths=[174*mm],rowHeights=[45*mm,12*mm,20*mm,30*mm,55*mm,20*mm],style=[('BACKGROUND',(0,0),(-1,-1),INK),('TEXTCOLOR',(0,0),(-1,-1),colors.white),('ALIGN',(0,0),(-1,-1),'CENTER'),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('BOX',(0,0),(-1,-1),0,INK)])
 story += [cover,PageBreak(),Paragraph('The holiday manifesto',styles['H1x']),Paragraph('Safety first. Rest second. Then natural beauty, good food, photography, shopping and a lot of time together. This plan deliberately leaves breathing room and treats every optional stop as droppable.',styles['Bodyx'])]
-overview=[['TRAVELLERS','6 adults'],['PRIMARY DRIVERS','Ratheesh + Muma'],['OPTIONAL DRIVER','Yogi, only if licensed, rested and comfortable'],['STAY',D['resort']['name']+', '+D['resort']['address']],['DATES','25-28 December 2026'],['ITINERARY VERSION',D['version']+' · '+D['updated']]]
+overview=[['TRAVELLERS','6 adults'],['PRIMARY DRIVERS','Ratheesh + Muma'],['OPTIONAL DRIVER','Yogesh (Yogi), only if licensed, rested and comfortable'],['STAY',D['resort']['name']+', '+D['resort']['address']],['DATES','25-28 December 2026'],['ITINERARY VERSION',D['version']+' · '+D['updated']]]
 story += [Table(overview,colWidths=[45*mm,125*mm],style=[('BACKGROUND',(0,0),(0,-1),INK),('TEXTCOLOR',(0,0),(0,-1),colors.white),('BACKGROUND',(1,0),(1,-1),colors.white),('GRID',(0,0),(-1,-1),.5,HexColor('#D8D1C4')),('FONT',(0,0),(0,-1),'Helvetica-Bold',8),('FONT',(1,0),(1,-1),'Helvetica',9),('VALIGN',(0,0),(-1,-1),'TOP'),('PADDING',(0,0),(-1,-1),8)]),Spacer(1,8*mm),Paragraph('The usual suspects',styles['H1x'])]
+crew_cells=[]
 for c in D['crew']:
-    story += [card(c['name']+' · '+c['role'],f"<b>{c['title']}</b><br/>{c['desc']}<br/><font color='#64776F'>{' · '.join(c['badges'])}</font>"),Spacer(1,3*mm)]
+    crew_cells.append(Paragraph(f"<font color='#DB704D'><b>{c['name']} - {c['role']}</b></font><br/><b>{c['title']}</b><br/>{c['desc']}<br/><font color='#64776F'>Travelling with {c['partner']}</font>",styles['Bodyx']))
+crew_rows=[crew_cells[i:i+2] for i in range(0,len(crew_cells),2)]
+story += [Table(crew_rows,colWidths=[84*mm,84*mm],style=[('BACKGROUND',(0,0),(-1,-1),colors.white),('GRID',(0,0),(-1,-1),.5,HexColor('#D8D1C4')),('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),8),('RIGHTPADDING',(0,0),(-1,-1),8),('TOPPADDING',(0,0),(-1,-1),8),('BOTTOMPADDING',(0,0),(-1,-1),8)]),Spacer(1,4*mm)]
 story += [PageBreak(),Paragraph('Four days, with breathing room',styles['H1x'])]
 for d in D['days']:
     story += [Paragraph(f"DAY {d['n']} · {d['date']} · {d['title']}",styles['H2x']),Paragraph('<b>'+d['route']+'</b><br/>'+d['summary'],styles['Bodyx'])]
@@ -44,7 +47,7 @@ for d in D['days']:
         for x in d['stops']: story.append(Paragraph('• '+x,styles['Bodyx']))
     else:
         for name,items in d['plans'].items():
-            story.append(Paragraph(name,styles['Labelx'])); story.append(Paragraph(' · '.join(items),styles['Bodyx']))
+            story.append(KeepTogether([Paragraph(name,styles['Labelx']),Paragraph(' · '.join(items),styles['Bodyx'])]))
     story.append(Spacer(1,3*mm))
 story += [PageBreak(),Paragraph('Our home in the hills',styles['H1x']),Paragraph(D['resort']['name'],styles['H2x']),Paragraph(D['resort']['address'],styles['Bodyx'])]
 for f in D['resort']['facts']: story.append(Paragraph('• '+f,styles['Bodyx']))
@@ -56,7 +59,7 @@ for p in D['places']:
 story += [PageBreak(),Paragraph('Good food. Great mood.',styles['H1x']),Paragraph('Holiday hours, branch selection, prices and parking can change. Verify live before driving across town.',styles['Bodyx'])]
 for p in [x for x in D['places'] if x['cat'] in ('food','cafe')]: story += [card(p['name'],p['why']+'<br/>'+link('Navigate',nav(p))),Spacer(1,3*mm)]
 story += [Paragraph("Don't return empty-handed",styles['H1x']),Paragraph('Fold shopping into an existing town stop. Look for dark chocolate, roasted almond chocolate, tea, coffee, honey, cardamom and pepper. Confirm locations and prices for Meltiez, Kodai Spices and Pastry Corner before setting out.',styles['Bodyx']),PageBreak(),Paragraph('The steering committee',styles['H1x'])]
-safety=[['ROTATION','Every 90-120 minutes; stretch, hydrate, toilet break'],['SLEEP','Protect 7-8 overnight hours'],['YOGI','Optional only; licensed, rested and comfortable'],['GHAT ROAD','Daylight preferred, lower gear on descent, no hurried overtakes'],['SUNDAY','Prefer local taxi'],['FATIGUE','The schedule loses. Stop or take an overnight halt.']]
+safety=[['ROTATION','Every 90-120 minutes; stretch, hydrate, toilet break'],['SLEEP','Protect 7-8 overnight hours'],['YOGESH (YOGI)','Optional only; licensed, rested and comfortable'],['GHAT ROAD','Daylight preferred, lower gear on descent, no hurried overtakes'],['SUNDAY','Prefer local taxi; split safely for church and Coaker\'s Walk, then reunite for lunch'],['FATIGUE','The schedule loses. Stop or take an overnight halt.']]
 story += [Table(safety,colWidths=[42*mm,128*mm],style=[('BACKGROUND',(0,0),(0,-1),SAGE),('GRID',(0,0),(-1,-1),.5,colors.white),('PADDING',(0,0),(-1,-1),8),('FONT',(0,0),(0,-1),'Helvetica-Bold',8),('FONT',(1,0),(1,-1),'Helvetica',9)]),Spacer(1,8*mm),Paragraph('Avoid the chaos',styles['H1x']),Paragraph('Late-December 2024 reporting documented heavy queues and parking pressure around Vilpatti, Observatory and lake roads. In 2025, e-pass checks and vehicle limits caused checkpoint queues. These are historical risk indicators, not live 2026 traffic.',styles['Bodyx']),Paragraph('Check '+link('the official Tamil Nadu e-pass portal','https://epass.tnega.org/')+', '+link('live Google traffic','https://www.google.com/maps/@10.25,77.49,12z/data=!5m1!1e1')+' and '+link('IMD weather','https://mausam.imd.gov.in/')+' 72 hours before departure.',styles['Bodyx'])]
 story += [PageBreak(),Paragraph('The damage report',styles['H1x'])]
 fuel=1200/12*102; values=[('Fuel',fuel),('Villa',15309),('Madurai stay',4500),('Food',13200),('Tolls',2000),('Sightseeing',1800),('Miscellaneous',3000),('Local taxi',4000),('Shopping',4000),('Contingency',5000)]; total=sum(v for _,v in values)
