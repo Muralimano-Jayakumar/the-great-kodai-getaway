@@ -8,7 +8,8 @@ for(const forbidden of ['Guna Caves'])if(data.includes(forbidden))throw new Erro
 for(const sunday of ['Sacred Heart Church, Munjikkal','Roman Catholic','Reunite after Mass'])if(!data.includes(sunday))throw new Error(`Missing Sunday Catholic plan: ${sunday}`);
 for(const update of ['Christmas Mass','15:00 Chennai departure','sunrise walk'])if(!data.includes(update))throw new Error(`Missing itinerary update: ${update}`);
 for(const person of ['Ratheesh','Muma','Yogesh','Soujani Rajan','Summer','Mythi'])if(!data.includes(person))throw new Error(`Missing crew: ${person}`);
-for(const detail of ['Tata Safari','Beast','TN01BQ3146'])if(!data.includes(detail)&&!html.includes(detail))throw new Error(`Missing vehicle detail: ${detail}`);
+for(const detail of ['Tata Safari','Beast'])if(!data.includes(detail)&&!html.includes(detail))throw new Error(`Missing vehicle detail: ${detail}`);
+if(/\bregistration\s*:/.test(data))throw new Error('Vehicle registration must not be included in public trip data');
 if(!js.includes('localStorage'))throw new Error('Persistence missing');
 if(!html.includes('maps.apple.com')&&!js.includes('maps.apple.com'))throw new Error('Apple Maps missing');
 if(!html.includes('assets/vendor/pdf-lib.min.js'))throw new Error('PDF library is not self-hosted');

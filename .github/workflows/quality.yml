@@ -36,6 +36,7 @@ jobs:
   browser-quality:
     needs: image-audit
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,7 +45,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: echo "CHROME_PATH=$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -1)" >> "$GITHUB_ENV"
       - run: python3 -m http.server 4173 >/tmp/kodai-server.log 2>&1 &
-      - run: node tests/visual.mjs
+      - name: Run responsive browser checks
+        timeout-minutes: 5
+        run: node tests/visual.mjs
       - name: Upload visual screenshots
         if: always()
         uses: actions/upload-artifact@v4

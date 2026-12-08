@@ -1,6 +1,6 @@
 window.KODAI_DATA = {
   version: "1.3.0", updated: "4 December 2026", departure: "2026-12-25T15:00:00+05:30",
-  vehicle: {make:"Tata Safari",nickname:"Beast",registration:"TN01BQ3146"},
+  vehicle: {make:"Tata Safari",nickname:"Beast"},
   sharedPhotoDriveUrl: "https://drive.google.com/drive/u/2/folders/1LCeqWm4TdbcWlypZvnY8XQx_Ne0ruPvm",
   travelDocuments: {
     epass: {name:"Kodai e-pass Dec 2026", fileName:"kodai_epass_dec26.pdf", url:"https://drive.google.com/file/d/13atrJgdthP83djSZP23Y9HDoSmO2hqls/view?usp=drive_link"},
